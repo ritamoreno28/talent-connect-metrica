@@ -3189,7 +3189,7 @@ function renderToday(){
   const host = $("#todayStrip"); if (!host) return;
   const t = todayDate();
   const nx = nextWeekday(t);
-  const nxTitle = (nx.getTime() - t.getTime()) < 36e5 * 30 ? "Mañana" : "Próximo día hábil";
+  const nxTitle = (nx.getTime() - t.getTime()) < 36e5 * 30 ? "Mañana" : "El lunes";
   host.innerHTML = `
     <div class="tc-today-label">
       <span class="mini-label">En oficina</span>
