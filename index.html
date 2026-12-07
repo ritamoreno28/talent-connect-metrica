@@ -2231,18 +2231,21 @@ body{
 .gcell.tc-is-today{outline:2px solid var(--coral);outline-offset:-2px}
 .week-card.tc-current{border-color:var(--coral)!important}
 .day-card.tc-is-today{outline:2px solid var(--coral);outline-offset:-2px}
-.tc-bday{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:#FFF0EE;border:1px solid #FFD3CF;color:#B4433C;font-size:11px;font-weight:800;white-space:nowrap}
-.tc-bday-banner{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;border-radius:14px;background:#FFF6F5;border:1px solid #FFD9D5;color:#8E3631;font-size:14px}
-.tc-bday-banner b{color:#B4433C}
-.tc-bday-banner small{font-size:12px;font-weight:700;color:#B26A64}
-.tc-bday-banner.soon{background:#FFEDEB;border-color:#FFC4BE}
-.tc-bday-banner.today{background:linear-gradient(135deg,var(--coral),#FF8F6B);border-color:transparent;color:#fff;font-size:15.5px;font-weight:700}
+.tc-c-gonzalo{--pc:#1B68B6;--pc2:#4A8FD6;--pc-soft:#ECF4FD;--pc-line:#C5DBF3;--pc-ink:#12497F}
+.tc-c-alonso{--pc:#21BFB1;--pc2:#4FD6C9;--pc-soft:#E8FAF7;--pc-line:#B5EAE3;--pc-ink:#0E7B71}
+.tc-c-fiorella,.tc-c-rita{--pc:#FF6C64;--pc2:#FF8F6B;--pc-soft:#FFF0EE;--pc-line:#FFD3CF;--pc-ink:#B4433C}
+.tc-bday{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:var(--pc-soft,#FFF0EE);border:1px solid var(--pc-line,#FFD3CF);color:var(--pc-ink,#B4433C);font-size:11px;font-weight:800;white-space:nowrap}
+.tc-bday-banner{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;border-radius:14px;background:var(--pc-soft);border:1px solid var(--pc-line);color:var(--pc-ink);font-size:14px}
+.tc-bday-banner b{color:var(--pc)}
+.tc-bday-banner small{font-size:12px;font-weight:700;color:var(--pc-ink);opacity:.75}
+.tc-bday-banner.soon{border-color:var(--pc);box-shadow:inset 4px 0 0 var(--pc)}
+.tc-bday-banner.today{background:linear-gradient(135deg,var(--pc),var(--pc2));border-color:transparent;color:#fff;font-size:15.5px;font-weight:700;box-shadow:none}
 .tc-bday-banner.today b{color:#fff}
-.tc-month-bdays{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 18px 0;padding:10px 14px;border-radius:14px;background:#FFF6F5;border:1px solid #FFD9D5}
-.tc-mb-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#B4433C;margin-right:4px}
-.tc-mb-item{font-size:13px;color:#5b3a37;background:#fff;border:1px solid #FFD9D5;border-radius:999px;padding:4px 10px}
-.tc-mb-item b{color:var(--ink)}
-.tc-mb-item em{font-style:normal;color:#B26A64;font-size:12px}
+.tc-month-bdays{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 18px 0;padding:10px 14px;border-radius:14px;background:#FAFBFD;border:1px solid var(--line)}
+.tc-mb-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.tc-mb-item{font-size:13px;color:var(--pc-ink);background:var(--pc-soft);border:1px solid var(--pc-line);border-radius:999px;padding:4px 10px}
+.tc-mb-item b{color:var(--pc)}
+.tc-mb-item em{font-style:normal;opacity:.75;font-size:12px}
 @media(max-width:900px){.tc-today{grid-template-columns:1fr}}
 @media print{.tc-today{display:none}}
 </style>
@@ -3172,7 +3175,7 @@ const BIRTHDAYS = TEAM_PROFILES.map(t => {
   return m ? { first: t.name.split(" ")[0], day: +m[1], month: MONTHS_LC.indexOf(m[2].toLowerCase()) } : null;
 }).filter(b => b && b.month >= 0);
 function birthdaysOn(d){ return BIRTHDAYS.filter(b => b.day === d.getDate() && b.month === d.getMonth()).map(b => b.first); }
-function bdayBadge(names){ return names.length ? `<span class="tc-bday">🎂 Cumple ${names.join(" y ")}</span>` : ""; }
+function bdayBadge(names){ return names.length ? `<span class="tc-bday tc-c-${names[0].toLowerCase()}">🎂 Cumple ${names.join(" y ")}</span>` : ""; }
 function markBirthdays(){
   $$(".tc-bday-cell").forEach(el => { el.classList.remove("tc-bday-cell"); el.querySelectorAll(".tc-bday").forEach(x => x.remove()); });
   $$("#generalGrid .general-row[data-key]").forEach(row => {
@@ -3223,7 +3226,7 @@ function birthdayBanner(){
   else if (u.i < 7) { msg = `🎂 Faltan ${u.i} días para el cumpleaños ${de}`; cls = u.i <= 3 ? "soon" : ""; }
   else if (u.d.getMonth() === t.getMonth() && u.d.getFullYear() === t.getFullYear()) msg = `🎂 Este mes cumple <b>${who}</b>`;
   else return "";
-  return `<div class="tc-bday-banner ${cls}"><span>${msg}</span><small>${u.i === 0 ? "" : when + extra}</small></div>`;
+  return `<div class="tc-bday-banner ${cls} tc-c-${u.names[0].toLowerCase()}"><span>${msg}</span><small>${u.i === 0 ? "" : when + extra}</small></div>`;
 }
 function markMonthBirthdays(){
   $$(".tc-month-bdays").forEach(el => el.remove());
@@ -3234,7 +3237,7 @@ function markMonthBirthdays(){
     const items = list.map(b => {
       const d = new Date(CURRENT_YEAR, mi, b.day);
       const note = isWeekend(d) ? "fin de semana" : (holidayLabel(d) ? "feriado" : "");
-      return `<span class="tc-mb-item"><b>${b.first}</b> · ${DOW_ES[d.getDay()]} ${b.day}${note ? ` <em>(${note})</em>` : ""}</span>`;
+      return `<span class="tc-mb-item tc-c-${b.first.toLowerCase()}"><b>${b.first}</b> · ${DOW_ES[d.getDay()]} ${b.day}${note ? ` <em>(${note})</em>` : ""}</span>`;
     }).join("");
     const title = v.querySelector(".month-title");
     if (title) title.insertAdjacentHTML("afterend", `<div class="tc-month-bdays"><span class="tc-mb-label">🎂 Cumpleaños de ${v.dataset.month.toLowerCase()}</span>${items}</div>`);
