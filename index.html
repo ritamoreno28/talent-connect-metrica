@@ -2208,6 +2208,14 @@ body{
 .tc-people{display:flex;flex-wrap:wrap;gap:8px}
 .tc-person{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .tc-person b{font-size:13px;color:var(--ink)}
+.tc-person{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.tc-person:hover,.tc-person:focus-within{border-color:#cfd6e0;box-shadow:0 4px 14px rgba(22,34,51,.08);outline:none}
+.tc-actions{display:inline-flex;gap:6px;max-width:0;overflow:hidden;opacity:0;transition:max-width .2s ease,opacity .15s ease,margin .2s ease}
+.tc-person:hover .tc-actions,.tc-person:focus-within .tc-actions{max-width:80px;opacity:1;margin-left:2px}
+.tc-actions a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;flex:none}
+.tc-actions a svg{width:15px;height:15px}
+.tc-wa{background:#25D366}.tc-wa:hover{background:#1EBE5A}
+.tc-call{background:var(--dark)}.tc-call:hover{background:var(--coral)}
 .tc-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--coral)}
 .tc-person.gonzalo .tc-avatar{border-color:var(--blue)}
 .tc-person.alonso .tc-avatar{border-color:var(--teal)}
@@ -3036,6 +3044,18 @@ function focusEntry(){
   return DATE_INDEX[isoDate(isWeekend(t) ? nextWeekday(t) : t)] || null;
 }
 
+const TC_ICON_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.61a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.47-1.29a2 2 0 0 1 2.11-.45c.83.3 1.71.51 2.61.63A2 2 0 0 1 22 16.92z"></path></svg>`;
+const TC_ICON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.1 8.2c.3-.4.7-.4 1-.1l.9 1.6c.2.3.1.6-.1.9l-.5.6a5 5 0 0 0 2.4 2.4l.6-.5c.3-.2.6-.3.9-.1l1.6.9c.3.2.3.7-.1 1-.6.6-1.4.9-2.2.7a7.6 7.6 0 0 1-5.2-5.2c-.2-.8.1-1.6.7-2.2z" fill="currentColor"/></svg>`;
+function tcContact(first){
+  const prof = TEAM_PROFILES.find(t => t.name.split(" ")[0] === first);
+  const tel = prof && prof.phone ? prof.phone.replace(/^tel:/, "") : "";
+  if (!tel) return "";
+  const wa = tel.replace(/\D/g, "");
+  return `<span class="tc-actions">
+    <a class="tc-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer" title="WhatsApp a ${first}" aria-label="WhatsApp a ${first}">${TC_ICON_WA}</a>
+    <a class="tc-call" href="tel:${tel}" title="Llamar a ${first}" aria-label="Llamar a ${first}">${TC_ICON_PHONE}</a>
+  </span>`;
+}
 function todayCardHTML(title, d){
   const e = isWeekend(d) ? null : DATE_INDEX[isoDate(d)];
   const c = e && e.cell;
@@ -3044,7 +3064,7 @@ function todayCardHTML(title, d){
   else if (!c) body = `<div class="tc-state off"><b>Sin cronograma publicado</b></div>`;
   else if (c.type === "people" || c.type === "complete") {
     const ppl = PERSON_ORDER.filter(p => c.people.includes(p));
-    body = `<div class="tc-people">${ppl.map(p => `<span class="tc-person ${p.toLowerCase()}">${avatar(p,"tc-avatar")}<b>${p}</b></span>`).join("")}</div>`
+    body = `<div class="tc-people">${ppl.map(p => `<span class="tc-person ${p.toLowerCase()}" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b>${tcContact(p)}</span>`).join("")}</div>`
          + (c.type === "complete" ? `<span class="tc-note">Encuentro de Talento Humano · vienen los tres</span>` : "");
   }
   else if (c.type === "holiday") body = `<div class="tc-state holiday"><b>Feriado</b><span>${c.label}</span></div>`
