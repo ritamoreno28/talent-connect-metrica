@@ -2280,6 +2280,21 @@ body{
 .day-card.empty-day .empty{height:auto!important;font-size:16px!important;padding:8px 0}
 .day-card.empty-day:hover{transform:none!important;box-shadow:none!important}
 .day-card .holiday-mini span,.day-card .remote-mini span{margin-top:0!important}
+.tc-modal{position:fixed;inset:0;z-index:100;background:rgba(17,20,26,.55);display:grid;place-items:center;padding:16px}
+.tc-modal[hidden]{display:none}
+.tc-modal-card{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.tc-modal-card h3{margin:4px 0 6px;font-size:21px;color:var(--ink)}
+.tc-modal-x{position:absolute;top:12px;right:14px;border:0;background:#F2F4F7;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.tc-modal-lead{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.tc-sub-link{display:flex;gap:8px;margin-bottom:14px}
+.tc-sub-link input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:12.5px;color:var(--ink);background:#F8FAFC}
+.tc-sub-link button{border:0;border-radius:10px;padding:0 14px;background:var(--dark);color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tc-steps{margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:13.5px;line-height:1.6}
+.tc-modal-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tc-btn-primary,.tc-btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none}
+.tc-btn-primary{background:var(--coral);color:#fff}.tc-btn-primary:hover{background:#E85E57}
+.tc-btn-ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+.tc-modal-note{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
 .tc-txt-short{display:none}
 @media(max-width:900px){.tc-txt-long{display:none}.tc-txt-short{display:inline}}
 .tc-kpi-sub{display:block;margin-top:2px;font-size:11px;font-weight:700;color:rgba(255,255,255,.65)}
@@ -2386,6 +2401,26 @@ body{
 
   <section class="tc-today" id="todayStrip" aria-live="polite"></section>
 
+  <div class="tc-modal" id="subModal" hidden>
+    <div class="tc-modal-card" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+      <button type="button" class="tc-modal-x" id="subClose" aria-label="Cerrar">×</button>
+      <span class="mini-label">Calendario en Outlook</span>
+      <h3 id="subTitle">Agrega tus días a Outlook</h3>
+      <p class="tc-modal-lead" id="subLead"></p>
+      <div class="tc-sub-link"><input id="subUrl" readonly><button type="button" id="subCopy">Copiar link</button></div>
+      <ol class="tc-steps">
+        <li>Abre <b>Outlook</b> y entra a <b>Calendario</b>.</li>
+        <li>Toca <b>Agregar calendario</b> → <b>Suscribirse desde la web</b> (en Outlook clásico: <b>Agregar calendario → Desde Internet</b>).</li>
+        <li>Pega el link y toca <b>Importar</b>. Listo.</li>
+      </ol>
+      <div class="tc-modal-actions">
+        <a class="tc-btn-primary" id="subOpen" href="https://outlook.office.com/calendar/" target="_blank" rel="noopener noreferrer">Copiar y abrir Outlook</a>
+        <a class="tc-btn-ghost" id="subWebcal" href="#">Abrir en la app de calendario</a>
+      </div>
+      <p class="tc-modal-note">Se hace una sola vez. Cuando cambie el cronograma, tu calendario se actualiza solo (Outlook lo revisa cada cierto tiempo, puede tardar unas horas).</p>
+    </div>
+  </div>
+
   <div class="toolbar">
     <div class="tabs">
       <button class="main-tab active" data-view="general">Vista general</button>
@@ -2411,10 +2446,11 @@ body{
           <option value="excel-mes">Mes actual</option>
           <option value="excel-todo">Cronograma completo</option>
         </optgroup>
-        <optgroup label="Mis días en Outlook / Google Calendar">
-          <option value="ics-Gonzalo">Gonzalo (.ics)</option>
-          <option value="ics-Alonso">Alonso (.ics)</option>
-          <option value="ics-Fiorella">Fiorella (.ics)</option>
+        <optgroup label="Calendario en Outlook (se actualiza solo)">
+          <option value="sub-gonzalo">Gonzalo</option>
+          <option value="sub-alonso">Alonso</option>
+          <option value="sub-fiorella">Fiorella</option>
+          <option value="sub-equipo">Equipo completo</option>
         </optgroup>
       </select>
     </div>
@@ -2848,6 +2884,7 @@ $("#downloadMenu").addEventListener("change", (e) => {
   if (action === "excel-mes") exportExcelMesActual();
   else if (action === "excel-todo") exportExcelTodo();
   else if (action.startsWith("ics-")) exportICS(action.slice(4));
+  else if (action.startsWith("sub-")) openSubscribe(action.slice(4));
   e.target.value = "";
 });
 
@@ -3339,6 +3376,34 @@ function markMonthBirthdays(){
     if (title) title.insertAdjacentHTML("afterend", `<div class="tc-month-bdays"><span class="tc-mb-label">🎂 Cumples de ${v.dataset.month.toLowerCase()}</span>${items}</div>`);
   });
 }
+
+/* ===== Suscripción a calendario (Outlook) ===== */
+const CAL_BASE = "https://ritamoreno28.github.io/talent-connect-metrica/cal/";
+function openSubscribe(who){
+  const url = CAL_BASE + who + ".ics";
+  const isTeam = who === "equipo";
+  const name = isTeam ? "Equipo completo" : who.charAt(0).toUpperCase() + who.slice(1);
+  $("#subTitle").textContent = isTeam ? "Calendario del equipo completo" : `Agrega los días de ${name} a Outlook`;
+  $("#subLead").textContent = isTeam
+    ? "Ves quién va cada día, los Encuentros TH, home office, feriados y cumples del equipo."
+    : `Aparecen los días presenciales de ${name}, con quién coincide y los Encuentros TH.`;
+  $("#subUrl").value = url;
+  $("#subWebcal").href = url.replace(/^https:/, "webcal:");
+  $("#subModal").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeSubscribe(){ $("#subModal").hidden = true; document.body.style.overflow = ""; }
+async function copySubUrl(){
+  const inp = $("#subUrl");
+  try { await navigator.clipboard.writeText(inp.value); }
+  catch (e) { inp.select(); try { document.execCommand("copy"); } catch (_) {} }
+  const b = $("#subCopy"); b.textContent = "¡Copiado!"; setTimeout(() => b.textContent = "Copiar link", 1800);
+}
+$("#subClose").addEventListener("click", closeSubscribe);
+$("#subModal").addEventListener("click", e => { if (e.target.id === "subModal") closeSubscribe(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#subModal").hidden) closeSubscribe(); });
+$("#subCopy").addEventListener("click", copySubUrl);
+$("#subOpen").addEventListener("click", copySubUrl);
 renderToday();
 (function placeStrip(){
   const strip = $("#todayStrip"), hero = document.querySelector(".hero"), side = document.querySelector(".hero-side"), tb = document.querySelector(".toolbar");

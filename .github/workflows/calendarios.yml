@@ -1,0 +1,28 @@
+name: Actualizar calendarios
+on:
+  push:
+    branches: [main]
+    paths: [index.html, tools/build_calendars.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build_calendars.py
+      - name: Guardar cambios
+        run: |
+          if [ -n "$(git status --porcelain cal)" ]; then
+            git config user.name "talent-connect-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add cal
+            git commit -m "Actualiza calendarios"
+            git push
+          else
+            echo "Sin cambios en el cronograma"
+          fi
