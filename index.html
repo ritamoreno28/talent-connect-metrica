@@ -2280,6 +2280,58 @@ body{
 .day-card.empty-day .empty{height:auto!important;font-size:16px!important;padding:8px 0}
 .day-card.empty-day:hover{transform:none!important;box-shadow:none!important}
 .day-card .holiday-mini span,.day-card .remote-mini span{margin-top:0!important}
+.tc-kpi-sub{display:block;margin-top:2px;font-size:11px;font-weight:700;color:rgba(255,255,255,.65)}
+/* ===== Celular ===== */
+@media(max-width:900px){
+  .hero .tc-today{margin:0}
+  .hero-main{min-height:0!important;padding:24px 20px!important}
+  .hero h1{font-size:44px!important;line-height:1!important;margin:14px 0 10px!important}
+  .hero-main p{font-size:14px!important;line-height:1.5!important}
+  .hero-kpi-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin-top:16px!important}
+  .hero-kpi{padding:10px 10px!important;min-width:0}
+  .hero-kpi span{font-size:8.5px!important;letter-spacing:.06em!important}
+  .hero-kpi b{font-size:12.5px!important;line-height:1.2!important}
+  .tc-kpi-sub{font-size:10px}
+  .tc-today{padding:14px;gap:10px}
+  .tc-today-label{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:2px 4px}
+  .tc-today-label .mini-label{flex-basis:100%}
+  .tc-today-label h3{font-size:20px}
+  .tc-jump{margin:0 0 0 auto;padding:7px 11px}
+  .tc-person b{font-size:13px}
+  /* Vista general como tarjetas por semana */
+  .general-wrap{overflow:visible!important}
+  .general-grid{min-width:0!important;gap:12px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+  .general-row.header{display:none!important}
+  .general-row{grid-template-columns:1fr!important;gap:6px!important;padding:12px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:#fff!important}
+  .general-row .gmonth{display:none!important}
+  .general-row .gweek{display:block!important;text-align:left!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 2px 4px!important;font-size:15px!important;min-height:0!important}
+  .general-row .gcell:not(.gmonth):not(.gweek){display:grid!important;grid-template-columns:42px 1fr;align-items:center;gap:8px;padding:7px 8px!important;border-radius:12px!important}
+  .general-row .gcell:nth-child(3)::before{content:"Lun"}
+  .general-row .gcell:nth-child(4)::before{content:"Mar"}
+  .general-row .gcell:nth-child(5)::before{content:"Mié"}
+  .general-row .gcell:nth-child(6)::before{content:"Jue"}
+  .general-row .gcell:nth-child(7)::before{content:"Vie"}
+  .general-row .gcell::before{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .general-row .gcell .empty{justify-content:start!important;place-items:center start!important;padding:0!important}
+  .general-row .gcell .tc-bday{grid-column:2}
+  .general-row.tc-current{border-color:var(--coral)!important}
+  /* Detalle mensual: meses en fila deslizable */
+  .month-panel{padding:10px!important}
+  .month-nav{display:flex!important;overflow-x:auto;gap:6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .month-nav::-webkit-scrollbar{display:none}
+  .month-nav button{flex:0 0 auto!important;width:auto!important;min-width:0!important;display:flex!important;gap:6px;align-items:center;padding:8px 12px!important;white-space:nowrap}
+  .general-row .gcell:not(.gmonth):not(.gweek):has(.empty){display:none!important}
+  .day-card.empty-day{display:none!important}
+  .days-grid{grid-template-columns:1fr!important;gap:8px!important;padding:10px!important}
+  .day-card{display:grid!important;grid-template-columns:64px 1fr;column-gap:10px;align-items:center}
+  .day-card .day-name{grid-row:1 / span 4;margin:0!important}
+  .day-card > :not(.day-name){grid-column:2}
+  .day-card .tag{margin-bottom:6px!important}
+  .month-title .face-stack{display:none}
+  .month-panel .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+  .month-title{padding:18px!important}
+  .month-title h2{font-size:22px!important}
+}
 .tc-team-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:#fff;border:1px solid #FFD7D2}
 .tc-faces{display:flex}
 .tc-faces .avatar{width:30px!important;height:30px!important;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover}
@@ -2311,7 +2363,7 @@ body{
           <div class="hero-kpi-grid" aria-label="Resumen de organización">
             <div class="hero-kpi"><span>Cobertura</span><b>Lunes a viernes</b></div>
             <div class="hero-kpi"><span>Encuentro de TH</span><b>Jueves</b></div>
-            <div class="hero-kpi"><span>Referencia semanal</span><b>≥ 3 días</b></div>
+            <div class="hero-kpi"><span>Presencialidad</span><b>Mínimo 3 días</b><small class="tc-kpi-sub">por semana</small></div>
             
           </div>
         </div>
@@ -2701,6 +2753,8 @@ function renderMonths() {
     applyPersonFilter();
     updateDownloadLabels();
   }));
+  const act = $(".month-btn.active");
+  if (act && window.matchMedia("(max-width: 900px)").matches) act.parentNode.scrollLeft = act.offsetLeft - 12;
 }
 
 // Deja explícito qué descarga cada opción del menú (mes puntual vs. todo el rango),
@@ -2883,7 +2937,7 @@ function getActiveMonthName() {
   return activeBtn ? activeBtn.dataset.month : DATA.months[0];
 }
 
-const BRAND_SUBTITLE = "Cobertura: Lunes a viernes   ·   Encuentro de TH: Jueves   ·   Referencia semanal: ≥ 3 días";
+const BRAND_SUBTITLE = "Cobertura: Lunes a viernes   ·   Encuentro de TH: Jueves   ·   Mínimo 3 días presenciales por semana";
 
 // Encabezado de marca: logo de Métrica (tomado de la propia página) + título + frase de contexto.
 // Devuelve la fila en la que debe ir el encabezado de columnas.
@@ -3284,6 +3338,13 @@ function markMonthBirthdays(){
   });
 }
 renderToday();
+(function placeStrip(){
+  const strip = $("#todayStrip"), hero = document.querySelector(".hero"), side = document.querySelector(".hero-side"), tb = document.querySelector(".toolbar");
+  if (!strip || !hero || !side || !tb) return;
+  const mq = window.matchMedia("(max-width: 900px)");
+  const apply = () => { if (mq.matches) hero.insertBefore(strip, side); else tb.parentNode.insertBefore(strip, tb); };
+  apply(); (mq.addEventListener ? mq.addEventListener("change", apply) : mq.addListener(apply));
+})();
 markToday();
 markBirthdays();
 markMonthBirthdays();
