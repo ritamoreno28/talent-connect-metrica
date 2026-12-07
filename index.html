@@ -2231,6 +2231,9 @@ body{
 .gcell.tc-is-today{outline:2px solid var(--coral);outline-offset:-2px}
 .week-card.tc-current{border-color:var(--coral)!important}
 .day-card.tc-is-today{outline:2px solid var(--coral);outline-offset:-2px}
+.tc-bday{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:#FFF0EE;border:1px solid #FFD3CF;color:#B4433C;font-size:11px;font-weight:800;white-space:nowrap}
+.tc-bday-strip{display:inline-block;margin-top:10px;font-size:12px}
+.tc-bday-soon{margin-top:8px;font-size:12px;font-weight:800;color:#B4433C}
 @media(max-width:900px){.tc-today{grid-template-columns:1fr}}
 @media print{.tc-today{display:none}}
 </style>
@@ -2730,6 +2733,7 @@ $("#yearFilter").addEventListener("change", (e) => {
   updateDownloadLabels();
   applyPersonFilter();
   markToday();
+  markBirthdays();
 });
 
 $("#downloadMenu").addEventListener("change", (e) => {
@@ -3071,7 +3075,8 @@ function todayCardHTML(title, d){
          + (c.tentative ? `<span class="tc-note">Por confirmar · podría pasar al ${c.tentative}</span>` : "");
   else if (c.type === "remote") body = `<div class="tc-state remote"><b>Home office</b><span>Todo el equipo trabaja remoto</span></div>`;
   else body = `<div class="tc-state off"><b>${c.label || "—"}</b></div>`;
-  return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}</div>`;
+  const bd = birthdaysOn(d);
+  return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}${bd.length ? `<span class="tc-bday tc-bday-strip">🎂 ${title === "Hoy" ? "Hoy cumple" : "Cumple"} ${bd.join(" y ")}</span>` : ""}</div>`;
 }
 
 function renderToday(){
@@ -3084,6 +3089,7 @@ function renderToday(){
       <span class="mini-label">En oficina</span>
       <h3>¿Quién va?</h3>
       ${focusEntry() ? `<button type="button" class="tc-jump" id="tcJump">Ver esta semana →</button>` : ""}
+      ${(() => { const u = upcomingBirthday(); return u && u.i > 1 ? `<span class="tc-bday-soon">🎂 ${u.names.join(" y ")} cumple el ${fmtDay(u.d)}</span>` : ""; })()}
     </div>
     ${todayCardHTML("Hoy", t)}
     ${todayCardHTML(nxTitle, nx)}`;
@@ -3150,8 +3156,51 @@ function exportICS(person){
   return n;
 }
 
+
+/* ===== Cumpleaños ===== */
+const BIRTHDAYS = TEAM_PROFILES.map(t => {
+  const m = (t.birthday || "").match(/(\d+)\s+de\s+([a-záéíóú]+)/i);
+  return m ? { first: t.name.split(" ")[0], day: +m[1], month: MONTHS_LC.indexOf(m[2].toLowerCase()) } : null;
+}).filter(b => b && b.month >= 0);
+function birthdaysOn(d){ return BIRTHDAYS.filter(b => b.day === d.getDate() && b.month === d.getMonth()).map(b => b.first); }
+function bdayBadge(names){ return names.length ? `<span class="tc-bday">🎂 Cumple ${names.join(" y ")}</span>` : ""; }
+function markBirthdays(){
+  $$(".tc-bday-cell").forEach(el => { el.classList.remove("tc-bday-cell"); el.querySelectorAll(".tc-bday").forEach(x => x.remove()); });
+  $$("#generalGrid .general-row[data-key]").forEach(row => {
+    const [month, week] = row.dataset.key.split("|");
+    const w = (DATA.monthly[month] || []).find(x => x.week === week) || { week, cells: DATA.general.find(g => g.month === month && g.week === week).cells };
+    const mon = weekMonday(w, CURRENT_YEAR); if (!mon) return;
+    row.querySelectorAll(".gcell").forEach((g, k) => {
+      if (k < 2) return;
+      const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + k - 2);
+      const names = birthdaysOn(d); if (!names.length) return;
+      g.classList.add("tc-bday-cell"); g.insertAdjacentHTML("beforeend", bdayBadge(names));
+    });
+  });
+  $$("#monthViews .week-card[data-key]").forEach(card => {
+    const [month, week] = card.dataset.key.split("|");
+    const w = (DATA.monthly[month] || []).find(x => x.week === week); if (!w) return;
+    const mon = weekMonday(w, CURRENT_YEAR); if (!mon) return;
+    card.querySelectorAll(".day-card").forEach((dc, i) => {
+      const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+      if (d.getMonth() !== MONTHS_ES.indexOf(month)) return;
+      const names = birthdaysOn(d); if (!names.length) return;
+      dc.classList.add("tc-bday-cell"); dc.insertAdjacentHTML("beforeend", bdayBadge(names));
+    });
+  });
+}
+function upcomingBirthday(){
+  const t = todayDate();
+  for (let i = 0; i <= 7; i++) {
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+    const names = birthdaysOn(d);
+    if (names.length) return { names, d, i };
+  }
+  return null;
+}
 renderToday();
 markToday();
+markBirthdays();
 </script>
 </body>
 </html>
