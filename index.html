@@ -2280,6 +2280,8 @@ body{
 .day-card.empty-day .empty{height:auto!important;font-size:16px!important;padding:8px 0}
 .day-card.empty-day:hover{transform:none!important;box-shadow:none!important}
 .day-card .holiday-mini span,.day-card .remote-mini span{margin-top:0!important}
+.tc-txt-short{display:none}
+@media(max-width:900px){.tc-txt-long{display:none}.tc-txt-short{display:inline}}
 .tc-kpi-sub{display:block;margin-top:2px;font-size:11px;font-weight:700;color:rgba(255,255,255,.65)}
 /* ===== Celular ===== */
 @media(max-width:900px){
@@ -2359,7 +2361,7 @@ body{
         <div class="hero-topline"><div class="eyebrow"><span></span>Organización interna</div><span class="hero-period">Jun–Dic 2026</span></div>
         <div>
           <h1>Talent Connect</h1>
-          <p>Un espacio para conocer cómo nos organizamos, cuándo coincidimos presencialmente y quiénes somos las personas detrás de Talento Humano.</p>
+          <p><span class="tc-txt-long">Un espacio para conocer cómo nos organizamos, cuándo coincidimos presencialmente y quiénes somos las personas detrás de Talento Humano.</span><span class="tc-txt-short">Cómo nos organizamos, cuándo coincidimos y quiénes somos.</span></p>
           <div class="hero-kpi-grid" aria-label="Resumen de organización">
             <div class="hero-kpi"><span>Cobertura</span><b>Lunes a viernes</b></div>
             <div class="hero-kpi"><span>Encuentro de TH</span><b>Jueves</b></div>
