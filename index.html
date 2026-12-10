@@ -2201,7 +2201,7 @@ body{
 .tc-today-label h3{margin:0;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
 .tc-jump{align-self:flex-start;margin-top:8px;border:0;background:var(--dark);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
 .tc-jump:hover{background:var(--coral)}
-.tc-week{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px}
+.tc-week{grid-column:2/-1;min-width:0}
 .tc-week-head{display:flex;align-items:baseline;gap:10px;margin:0 4px 10px}
 .tc-week-head span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:var(--coral)}
 .tc-week-head small{font-size:12px;font-weight:800;color:var(--muted)}
@@ -2215,6 +2215,9 @@ body{
 .tc-wd-ppl{display:flex;flex-direction:column;gap:6px}
 .tc-wd-p{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink);min-width:0}
 .tc-wd-p img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid var(--coral);flex:none}
+.tc-wd-p .tc-actions a{width:24px;height:24px}.tc-wd-p .tc-actions a svg{width:13px;height:13px}
+.tc-wd-p:hover .tc-actions,.tc-wd-p:focus-within .tc-actions{max-width:60px;opacity:1;margin-left:auto}
+.tc-wd-p:focus{outline:none}
 .tc-wd-p.gonzalo img{border-color:var(--blue)}.tc-wd-p.alonso img{border-color:var(--teal)}
 .tc-wd-tag{display:inline-block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:999px;margin-bottom:6px}
 .tc-wd-tag.full{background:var(--coral);color:#fff}
@@ -2232,6 +2235,8 @@ body{
   .tc-wd-tag{font-size:8px;padding:2px 5px;letter-spacing:.02em}
   .tc-wd-txt{font-size:10px}
   .tc-hide-m{display:none}
+  .tc-week{grid-column:1/-1}
+  .tc-wd-p .tc-actions{display:none}
 }
 .tc-day{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#FAFBFD;min-width:0}
 .tc-day-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
@@ -3268,7 +3273,7 @@ function weekStripHTML(){
     else if (c.type === "people" || c.type === "complete") {
       const ppl = PERSON_ORDER.filter(p => c.people.includes(p));
       body = (c.type === "complete" ? `<span class="tc-wd-tag full">Encuentro<i class="tc-hide-m"> TH</i></span>` : "")
-           + `<div class="tc-wd-ppl">${ppl.map(p => `<div class="tc-wd-p ${p.toLowerCase()}">${avatar(p, "")}<span>${p}</span></div>`).join("")}</div>`;
+           + `<div class="tc-wd-ppl">${ppl.map(p => `<div class="tc-wd-p ${p.toLowerCase()}" tabindex="${state === "today" ? 0 : -1}">${avatar(p, "")}<span>${p}</span>${state === "today" ? tcContact(p) : ""}</div>`).join("")}</div>`;
     }
     else if (c.type === "holiday") body = `<span class="tc-wd-tag holiday">Feriado</span><div class="tc-wd-txt">${c.label}</div>`;
     else if (c.type === "remote") body = `<span class="tc-wd-tag remote">Home office</span><div class="tc-wd-txt">Todo el equipo</div>`;
@@ -3289,9 +3294,7 @@ function renderToday(){
       <h3>¿Quién va?</h3>
       ${focusEntry() ? `<button type="button" class="tc-jump" id="tcJump">Ver detalle del mes →</button>` : ""}
     </div>
-    ${todayCardHTML("Hoy", t)}
-    ${todayCardHTML(nxTitle, nx)}
-    ${weekStripHTML()}
+    ${weekStripHTML() || todayCardHTML("Hoy", t) + todayCardHTML(nxTitle, nx)}
     ${birthdayBanner()}`;
   const btn = $("#tcJump"); if (btn) btn.addEventListener("click", goToToday);
 }
