@@ -2234,6 +2234,11 @@ body{
 .tc-person.tc-remote:hover .tc-remote-tag,.tc-person.tc-remote:focus-within .tc-remote-tag{visibility:hidden}
 .tc-remote-tag{font-style:normal;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--blue);padding:3px 8px;border-radius:999px}
 .person-row.tc-remote{background:#EEF4FC!important;border-color:#CFE0F5!important}
+.tc-ho-icon{font-size:44px;line-height:1;text-align:center;margin:18px 0 8px}
+.tc-ho-icon.sm{font-size:26px;margin:0}
+.remote-mini.tc-ho{display:flex;align-items:center;gap:10px}
+.remote-mini.tc-ho b{margin:0!important}
+.tc-ho-inline{font-size:20px;vertical-align:-3px}
 .tc-remote-line{margin-top:6px;font-size:11px;font-weight:800;color:var(--blue)}
 .tc-note{display:block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .tc-tent{display:block;margin-top:5px;font-style:normal;font-size:10.5px;font-weight:700;color:#8a6d00;opacity:.9}
@@ -2649,12 +2654,12 @@ function nameChip(name) {
 // Cambios del día: personas que estaban programadas pero trabajan remoto (cell.remote)
 function remoteOf(cell){ return (cell && cell.remote) || []; }
 function presentOf(cell){ const r = remoteOf(cell); return (cell.people || []).filter(p => !r.includes(p)); }
-function remoteLine(cell){ const r = remoteOf(cell); return r.length ? `<div class="tc-remote-line">🏠 ${r.join(" y ")} · remoto</div>` : ""; }
+function remoteLine(cell){ const r = remoteOf(cell); return r.length ? `<div class="tc-remote-line">🏠 ${r.join(" y ")} · home office</div>` : ""; }
 
 function cellGeneral(cell) {
   if (cell.type === "empty") return `<div class="empty">—</div>`;
   if (cell.type === "holiday") return `<div class="holiday-mini"><b>Feriado</b><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div>`;
-  if (cell.type === "remote") return `<div class="remote-mini"><b>🏠 Home office</b></div>`;
+  if (cell.type === "remote") return `<div class="remote-mini tc-ho"><span class="tc-ho-icon sm" aria-hidden="true">🏠</span><b>Home office</b></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
@@ -2668,12 +2673,12 @@ function cellGeneral(cell) {
 function dayCard(day, cell) {
   const peopleAttr = cell.people ? cell.people.join(",") : "";
   if (cell.type === "empty") return `<div class="day-card empty-day" data-people=""><div class="day-name">${day}</div><div class="empty">—</div></div>`;
-  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><span class="tag remote">🏠 Home office</span></div>`;
+  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><span class="tag remote">Home office</span><div class="tc-ho-icon" aria-hidden="true">🏠</div></div>`;
   if (cell.type === "holiday") return `<div class="day-card holiday" data-people=""><div class="day-name">${day}</div><span class="tag holiday">Feriado</span><div class="holiday-mini"><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
-    const row = (p, r) => `<div class="person-row ${p.toLowerCase()}${r ? " tc-remote" : ""}">${avatar(p)}<div><b>${p}</b>${r ? ' <em class="tc-remote-tag">🏠 Remoto</em>' : ""}<small>${r ? "Remoto hoy" : "Presencial"}</small></div></div>`;
+    const row = (p, r) => `<div class="person-row ${p.toLowerCase()}${r ? " tc-remote" : ""}">${avatar(p)}<div><b>${p}</b>${r ? ' <em class="tc-remote-tag">🏠 Home office</em>' : ""}<small>${r ? "Home office" : "Presencial"}</small></div></div>`;
     const rows = presentOf(cell).map(p => row(p, false)).join("") + rem.map(p => row(p, true)).join("");
     return `<div class="day-card ${full ? 'complete' : ''}" data-people="${peopleAttr}">
       <div class="day-name">${day}</div>
@@ -3231,12 +3236,12 @@ function todayCardHTML(title, d){
     const rem = remoteOf(c);
     const ppl = PERSON_ORDER.filter(p => c.people.includes(p) && !rem.includes(p));
     const remP = PERSON_ORDER.filter(p => rem.includes(p));
-    body = `<div class="tc-people">${ppl.map(p => `<span class="tc-person ${p.toLowerCase()}" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b>${tcContact(p)}</span>`).join("")}${remP.map(p => `<span class="tc-person ${p.toLowerCase()} tc-remote" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b><em class="tc-remote-tag">🏠 Remoto</em>${tcContact(p)}</span>`).join("")}</div>`
-         + (c.type === "complete" ? `<span class="tc-note">Encuentro de Talento Humano${rem.length ? ` · ${remP.join(" y ")} se conecta remoto` : ""}</span>` : "");
+    body = `<div class="tc-people">${ppl.map(p => `<span class="tc-person ${p.toLowerCase()}" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b>${tcContact(p)}</span>`).join("")}${remP.map(p => `<span class="tc-person ${p.toLowerCase()} tc-remote" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b><em class="tc-remote-tag">🏠 Home office</em>${tcContact(p)}</span>`).join("")}</div>`
+         + (c.type === "complete" ? `<span class="tc-note">Encuentro de Talento Humano${rem.length ? ` · ${remP.join(" y ")} en home office` : ""}</span>` : "");
   }
   else if (c.type === "holiday") body = `<div class="tc-state holiday"><b>Feriado</b><span>${c.label}</span></div>`
          + (c.tentative ? `<span class="tc-note">Por confirmar · podría pasar al ${c.tentative}</span>` : "");
-  else if (c.type === "remote") body = `<div class="tc-state remote"><b>🏠 Home office</b></div>`;
+  else if (c.type === "remote") body = `<div class="tc-state remote"><b><span class="tc-ho-inline" aria-hidden="true">🏠</span> Home office</b></div>`;
   else body = `<div class="tc-state off"><b>${c.label || "—"}</b></div>`;
   return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}</div>`;
 }

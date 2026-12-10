@@ -98,8 +98,8 @@ for day in sorted(days):
     rem = c.get("remote", [])
     if c["type"] == "complete" and rem:
         pres = [p for p in ordered(c["people"]) if p not in rem]
-        summary = "Encuentro TH · " + " y ".join(rem) + " remoto"
-        desc = "Encuentro de Talento Humano. Presencial: " + ", ".join(pres) + ". Remoto: " + ", ".join(rem) + "."
+        summary = "Encuentro TH · " + " y ".join(rem) + " en home office"
+        desc = "Encuentro de Talento Humano. Presencial: " + ", ".join(pres) + ". Home office: " + ", ".join(rem) + "."
     elif c["type"] == "complete":
         summary, desc = "Encuentro TH", "Encuentro de Talento Humano: " + ", ".join(ordered(c["people"])) + "."
     elif c["type"] == "people":
