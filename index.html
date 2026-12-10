@@ -2251,7 +2251,7 @@ body{
 .tc-remote-tag .tc-hi svg{stroke-width:2.4}
 .tc-hi.md svg{width:20px;height:20px;color:var(--blue)}
 .tc-hi.lg svg{width:18px;height:18px;vertical-align:-3px}
-.day-card.remote-day{display:flex!important;flex-direction:column;background:linear-gradient(160deg,#F3F7FD,#E6EFFA)!important;border-color:#D3E2F5!important}
+.day-card.remote-day{display:flex!important;flex-direction:column;background:radial-gradient(120% 90% at 85% 10%,#FFF1F0 0%,rgba(255,241,240,0) 55%),linear-gradient(160deg,#F5F9FE,#E9F1FB)!important;border-color:#D3E2F5!important}
 .day-card.remote-day .day-name{color:#4A6A93}
 .day-card.remote-day{position:relative;overflow:hidden}
 .tc-ho-span{grid-column:span var(--span)}
@@ -2262,8 +2262,8 @@ body{
 .tc-ho-wm{position:absolute;right:-26px;bottom:-30px;color:#1F5FAE;opacity:.045;pointer-events:none}
 .tc-ho-wm svg{width:110px;height:110px;stroke-width:1.4}
 .tc-ho-block{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 0 10px;color:var(--blue)}
-.tc-ho-ic svg{width:52px;height:52px;display:block;filter:drop-shadow(0 4px 8px rgba(31,95,174,.15))}
-.tc-ho-block b{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#2D4E7A}
+.tc-ho-ic svg{width:104px;height:auto;display:block}
+.tc-ho-block b{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#1B68B6}
 .tc-ho-badge{width:64px;height:64px;margin:18px auto 6px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:radial-gradient(circle at 30% 25%,#F6F9FE,#E3EDFA);border:1px solid #D3E2F5;box-shadow:0 6px 16px rgba(30,80,150,.10)}
 .tc-ho-badge svg{width:32px;height:32px}
 .tc-remote-line{margin-top:6px;font-size:11px;font-weight:800;color:var(--blue)}
@@ -2388,7 +2388,7 @@ body{
   .day-card.remote-day{display:grid!important}
   .tc-ho-span{grid-column:auto!important}
   .day-card.remote-day .tc-ho-block{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 0}
-  .day-card.remote-day .tc-ho-ic svg{width:34px;height:34px}
+  .day-card.remote-day .tc-ho-ic svg{width:72px;height:auto}
   .tc-ho-wm svg{width:80px;height:80px}
   .day-card > :not(.day-name){grid-column:2}
   .day-card .tag{margin-bottom:6px!important}
@@ -2686,14 +2686,24 @@ function nameChip(name) {
 // Ícono "home office": casa con laptop, mismo trazo que los íconos de contacto
 const TC_ICON_HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><rect x="8.5" y="11.5" width="7" height="4.6" rx=".8"/><path d="M7.3 18.3h9.4"/></svg>`;
 // Versión a dos tonos para la tarjeta del día en home office
-const TC_ICON_HOME_DUO = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-  <path d="M8 21 24 8l16 13v18a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#D9E7F9"/>
-  <path d="M5 22.5 24 7l19 15.5" stroke="#1F5FAE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M10 19.5V39a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V19.5" stroke="#1F5FAE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="16" y="23" width="16" height="10" rx="1.8" fill="#fff" stroke="#1F5FAE" stroke-width="2.2"/>
-  <path d="M19.5 26.5h5" stroke="#FF6C64" stroke-width="2" stroke-linecap="round"/>
-  <path d="M13.5 36.5h21" stroke="#1F5FAE" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="37.5" cy="10.5" r="3.2" fill="#FFD25E"/>
+const TC_ICON_HOME_DUO = `<svg class="tc-wfh" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+  <ellipse cx="60" cy="76" rx="52" ry="5" fill="#1B68B6" opacity=".08"/>
+  <rect x="74" y="6" width="34" height="27" rx="4" fill="#fff" stroke="#1B68B6" stroke-width="2"/>
+  <path d="M91 7v25M75 19.5h32" stroke="#1B68B6" stroke-width="1.6" opacity=".35"/>
+  <circle cx="99" cy="14" r="4.5" fill="#EFCB09"/>
+  <rect x="26" y="30" width="42" height="28" rx="3.5" fill="#1B68B6"/>
+  <rect x="30" y="34" width="34" height="20" rx="1.5" fill="#F3F8FE"/>
+  <rect x="34" y="38" width="14" height="3" rx="1.5" fill="#FF6C64"/>
+  <rect x="34" y="44" width="24" height="2.4" rx="1.2" fill="#1B68B6" opacity=".25"/>
+  <rect x="34" y="48.5" width="18" height="2.4" rx="1.2" fill="#1B68B6" opacity=".25"/>
+  <path d="M20 58h54l-4 6H24z" fill="#8FB3DD"/>
+  <rect x="6" y="64" width="108" height="5" rx="2.5" fill="#333"/>
+  <path d="M84 50h12v10a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="#FF6C64"/>
+  <path d="M96 53h2.5a3 3 0 0 1 0 6H96" stroke="#FF6C64" stroke-width="2"/>
+  <path d="M87 45c-1.5-2 1.5-3 0-5M92 45c-1.5-2 1.5-3 0-5" stroke="#FF6C64" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+  <path d="M104 64h8l-1.2-8h-5.6z" fill="#333"/>
+  <path d="M108 56c-5-3-6-9-3-13 3 3 4 8 3 13z" fill="#21BFB1"/>
+  <path d="M108 56c3-4 8-5 11-3-2 4-6 5-11 3z" fill="#21BFB1" opacity=".75"/>
 </svg>`;
 const hoIcon = (cls="") => `<span class="tc-hi ${cls}">${TC_ICON_HOME}</span>`;
 // Cambios del día: personas que estaban programadas pero trabajan remoto (cell.remote)
@@ -2718,7 +2728,7 @@ function cellGeneral(cell) {
 function dayCard(day, cell) {
   const peopleAttr = cell.people ? cell.people.join(",") : "";
   if (cell.type === "empty") return `<div class="day-card empty-day" data-people=""><div class="day-name">${day}</div><div class="empty">—</div></div>`;
-  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><div class="tc-ho-block"><span class="tc-ho-ic">${TC_ICON_HOME_DUO}</span><b>Home office</b></div><span class="tc-ho-wm" aria-hidden="true">${TC_ICON_HOME}</span></div>`;
+  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><div class="tc-ho-block"><span class="tc-ho-ic">${TC_ICON_HOME_DUO}</span><b>Home office</b></div></div>`;
   if (cell.type === "holiday") return `<div class="day-card holiday" data-people=""><div class="day-name">${day}</div><span class="tag holiday">Feriado</span><div class="holiday-mini"><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
@@ -2834,7 +2844,7 @@ function daysGridHTML(cells){
   const tag = (html, di) => html.replace('<div class="day-card', `<div data-di="${di}" class="day-card`);
   while (i < DATA.days.length) {
     const c = cells[i];
-    if (c && c.type === "remote") {
+    if (false && c && c.type === "remote") { // juntar días seguidos: desactivado a pedido
       let j = i; while (j + 1 < DATA.days.length && cells[j+1] && cells[j+1].type === "remote") j++;
       if (j > i) {
         const idx = Array.from({length: j - i + 1}, (_, k) => i + k).join(" ");
