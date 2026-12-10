@@ -2242,6 +2242,9 @@ body{
 .tc-remote-tag{white-space:nowrap;display:inline-block}
 .person-row.tc-remote b{display:block}
 .person-row .tc-remote-tag{font-size:9px;padding:2px 7px;margin-top:3px;letter-spacing:.04em}
+.tc-remote-tag{white-space:nowrap;display:inline-block;line-height:1.3}
+.person-row .tc-remote-tag{display:table;margin-top:4px;font-size:9px;padding:3px 7px}
+.person-row.tc-remote b{display:block}
 .tc-remote-line{margin-top:6px;font-size:11px;font-weight:800;color:var(--blue)}
 .tc-note{display:block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .tc-tent{display:block;margin-top:5px;font-style:normal;font-size:10.5px;font-weight:700;color:#8a6d00;opacity:.9}
@@ -2681,7 +2684,7 @@ function dayCard(day, cell) {
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
-    const row = (p, r) => `<div class="person-row ${p.toLowerCase()}${r ? " tc-remote" : ""}">${avatar(p)}<div><b>${p}</b>${r ? ' <em class="tc-remote-tag">🏠 Home office</em>' : ""}<small>${r ? "Home office" : "Presencial"}</small></div></div>`;
+    const row = (p, r) => `<div class="person-row ${p.toLowerCase()}${r ? " tc-remote" : ""}">${avatar(p)}<div><b>${p}</b>${r ? '<em class="tc-remote-tag">🏠 Home office</em>' : ""}<small>${r ? "Home office" : "Presencial"}</small></div></div>`;
     const rows = presentOf(cell).map(p => row(p, false)).join("") + rem.map(p => row(p, true)).join("");
     return `<div class="day-card ${full ? 'complete' : ''}" data-people="${peopleAttr}">
       <div class="day-name">${day}</div>
