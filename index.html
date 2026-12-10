@@ -2423,8 +2423,8 @@ body{
 
   <div class="toolbar">
     <div class="tabs">
-      <button class="main-tab active" data-view="general">Vista general</button>
-      <button class="main-tab" data-view="months">Detalle mensual</button>
+      <button class="main-tab active" data-view="months">Detalle mensual</button>
+      <button class="main-tab" data-view="general">Vista general</button>
       <button class="main-tab" data-view="team">Conócenos</button>
             <button class="main-tab" data-view="criteria">Lineamientos</button>
       <button class="main-tab" data-view="counts">Distribución</button>
@@ -2456,14 +2456,14 @@ body{
     </div>
   </div>
 
-  <section id="view-general" class="view active">
+  <section id="view-general" class="view">
     <div class="section-head">
       <div><div class="label">Vista ejecutiva</div><h2>Vista general consolidada</h2><p>Resumen semanal para revisión rápida. Usa el filtro de persona para resaltar los días asociados.</p></div>
     </div>
 <div class="card general-wrap"><div class="general-grid" id="generalGrid"></div></div>
   </section>
 
-  <section id="view-months" class="view">
+  <section id="view-months" class="view active">
     <div class="section-head">
       <div><div class="label">Detalle mensual</div><h2>Cronograma por mes</h2><p>Selecciona un mes y filtra por integrante. Las tarjetas no desaparecen: se atenúan para mantener la lectura completa.</p></div>
     </div>
@@ -3251,12 +3251,27 @@ function markToday(){
   if (wk) { wk.classList.add("tc-current"); const dc = wk.querySelectorAll(".day-card")[e.dayIdx]; if (dc && !isWeekend(todayDate())) dc.classList.add("tc-is-today"); }
 }
 
-function goToToday(){
+// Lleva al Detalle mensual, abre el mes de hoy y deja a la vista la semana en curso.
+function goToToday(opts){
+  const smooth = !(opts && opts.instant);
   const e = focusEntry(); if (!e) return;
   if (CURRENT_YEAR !== e.year) { $("#yearFilter").value = String(e.year); $("#yearFilter").dispatchEvent(new Event("change")); }
-  document.querySelector('.main-tab[data-view="general"]').click();
-  const row = document.querySelector("#generalGrid .tc-current");
-  if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.querySelector('.main-tab[data-view="months"]').click();
+  const mb = [...$$(".month-btn")].find(b => b.dataset.month === e.month);
+  if (mb && !mb.classList.contains("active")) mb.click();
+  const wk = document.querySelector("#monthViews .week-card.tc-current");
+  if (!wk) return;
+  // Descuenta las barras fijas de arriba (pestañas y, en celular, la barra de meses)
+  // para que el título de la semana no quede tapado.
+  let cover = 0;
+  [".toolbar", ".month-panel"].forEach(sel => {
+    const el = $(sel); if (!el) return;
+    const cs = getComputedStyle(el);
+    if ((cs.position === "sticky" || cs.position === "fixed") && el.offsetWidth > window.innerWidth * 0.6)
+      cover += el.offsetHeight + (parseFloat(cs.top) || 0) * (cover ? 0 : 1);
+  });
+  const y = wk.getBoundingClientRect().top + window.scrollY - cover - 14;
+  window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
 }
 
 // Calendario .ics: días presenciales de una persona, desde hoy en adelante (todos los años cargados)
@@ -3415,6 +3430,9 @@ renderToday();
 markToday();
 markBirthdays();
 markMonthBirthdays();
+// Al abrir la página: directo a la semana en curso del Detalle mensual
+// (si el link trae #ancla, se respeta).
+if (!location.hash) requestAnimationFrame(() => setTimeout(() => goToToday(), 250));
 </script>
 </body>
 </html>
