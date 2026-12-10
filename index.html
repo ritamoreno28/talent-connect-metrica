@@ -2452,6 +2452,19 @@ body{
 
 /* ===== Encuentro TH en amarillo MÉTRICA (antes coral) ===== */
 .tag.full,.full-tag{background:#EFCB09!important;color:#2B2400!important;box-shadow:0 6px 14px rgba(239,203,9,.28)!important}
+
+/* ===== Ajustes de paleta ===== */
+/* 1) Semana actual en vista general: fondo neutro (antes rosado) */
+.general-row.tc-current .gcell{background:#F7F8FA!important}
+.general-row.tc-current .gweek{box-shadow:inset 3px 0 0 #2B2F36!important}
+/* 2) "Hoy" y semana actual: borde fino gris oscuro (antes coral grueso) */
+.week-card.tc-current{border-color:#2B2F36!important;border-width:1.5px!important}
+.day-card.tc-is-today,.gcell.tc-is-today{outline:1.5px solid #2B2F36!important;outline-offset:-1.5px!important}
+/* 3) Encuentro TH: brillo más suave */
+.tag.full,.full-tag{box-shadow:0 2px 6px rgba(239,203,9,.22)!important}
+/* 4) Home office: celeste más claro para separarlo del chip normal de Gonzalo */
+.person-row.tc-remote{background:#F4F8FE!important;border-color:#C9DCF3!important;border-style:dashed!important}
+.tc-person.tc-remote{background:#F4F8FE!important;border-color:#C9DCF3!important;border-style:dashed!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 </head>
