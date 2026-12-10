@@ -2253,6 +2253,13 @@ body{
 .tc-hi.lg svg{width:18px;height:18px;vertical-align:-3px}
 .day-card.remote-day{display:flex!important;flex-direction:column;background:radial-gradient(120% 90% at 85% 10%,#FFF1F0 0%,rgba(255,241,240,0) 55%),linear-gradient(160deg,#F5F9FE,#E9F1FB)!important;border-color:#D3E2F5!important}
 .day-card.remote-day .day-name{color:#4A6A93}
+.day-card.tc-fer{display:flex!important;flex-direction:column;background:radial-gradient(120% 90% at 85% 10%,#FFF1F0 0%,rgba(255,241,240,0) 55%),linear-gradient(160deg,#FFFCEE,#FFF4C7)!important;border-color:#F2DE8A!important}
+.day-card.tc-fer .day-name{color:#8A6D00}
+.tc-fer-block{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 0 6px;text-align:center}
+.tc-fer-ic svg{width:96px;height:auto;display:block}
+.tc-fer-txt small{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#A07F00}
+.tc-fer-txt b{display:block;font-size:13.5px;font-weight:800;color:#5E4A00;line-height:1.25;margin-top:2px}
+.tc-fer-txt .tc-tent{margin-top:4px}
 .day-card.remote-day{position:relative;overflow:hidden}
 .tc-ho-span{grid-column:span var(--span)}
 .tc-ho-span .tc-ho-block{flex-direction:row;gap:16px}
@@ -2389,6 +2396,9 @@ body{
   .tc-ho-span{grid-column:auto!important}
   .day-card.remote-day .tc-ho-block{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 0}
   .day-card.remote-day .tc-ho-ic svg{width:72px;height:auto}
+  .day-card.tc-fer{display:grid!important}
+  .tc-fer-block{flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 0;text-align:left}
+  .tc-fer-ic svg{width:62px}
   .tc-ho-wm svg{width:80px;height:80px}
   .day-card > :not(.day-name){grid-column:2}
   .day-card .tag{margin-bottom:6px!important}
@@ -2705,6 +2715,22 @@ const TC_ICON_HOME_DUO = `<svg class="tc-wfh" viewBox="0 0 120 84" fill="none" a
   <path d="M108 56c-5-3-6-9-3-13 3 3 4 8 3 13z" fill="#21BFB1"/>
   <path d="M108 56c3-4 8-5 11-3-2 4-6 5-11 3z" fill="#21BFB1" opacity=".75"/>
 </svg>`;
+// Ilustración de feriado: hoja de calendario con el día marcado y confeti (colores de marca)
+const TC_ILLU_FERIADO = `<svg viewBox="0 0 120 84" fill="none" aria-hidden="true">
+  <ellipse cx="60" cy="77" rx="40" ry="4.5" fill="#B08A00" opacity=".10"/>
+  <rect x="34" y="14" width="52" height="58" rx="6" fill="#fff" stroke="#333" stroke-width="2"/>
+  <path d="M34 20a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v8H34z" fill="#EFCB09" stroke="#333" stroke-width="2"/>
+  <rect x="45" y="8" width="4" height="11" rx="2" fill="#333"/><rect x="71" y="8" width="4" height="11" rx="2" fill="#333"/>
+  <g fill="#333" opacity=".18"><circle cx="44" cy="38" r="2.4"/><circle cx="54" cy="38" r="2.4"/><circle cx="66" cy="38" r="2.4"/><circle cx="76" cy="38" r="2.4"/><circle cx="44" cy="48" r="2.4"/><circle cx="76" cy="48" r="2.4"/><circle cx="44" cy="58" r="2.4"/><circle cx="54" cy="58" r="2.4"/><circle cx="66" cy="58" r="2.4"/><circle cx="76" cy="58" r="2.4"/></g>
+  <circle cx="60" cy="48" r="8" fill="#FF6C64"/>
+  <path d="M56.5 48.2l2.4 2.4 4.8-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="22" width="7" height="3.4" rx="1.2" fill="#FF6C64" transform="rotate(-25 19 24)"/>
+  <rect x="98" y="30" width="7" height="3.4" rx="1.2" fill="#21BFB1" transform="rotate(30 101 32)"/>
+  <rect x="20" y="52" width="6" height="3" rx="1.2" fill="#1B68B6" transform="rotate(20 23 53)"/>
+  <rect x="96" y="58" width="6" height="3" rx="1.2" fill="#FF6C64" transform="rotate(-15 99 59)"/>
+  <circle cx="26" cy="38" r="2.2" fill="#EFCB09"/><circle cx="95" cy="16" r="2.2" fill="#1B68B6"/><circle cx="104" cy="46" r="1.8" fill="#EFCB09"/><circle cx="14" cy="64" r="1.8" fill="#21BFB1"/>
+  <path d="M98 8l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" fill="#EFCB09"/>
+</svg>`;
 const hoIcon = (cls="") => `<span class="tc-hi ${cls}">${TC_ICON_HOME}</span>`;
 // Cambios del día: personas que estaban programadas pero trabajan remoto (cell.remote)
 function remoteOf(cell){ return (cell && cell.remote) || []; }
@@ -2729,7 +2755,7 @@ function dayCard(day, cell) {
   const peopleAttr = cell.people ? cell.people.join(",") : "";
   if (cell.type === "empty") return `<div class="day-card empty-day" data-people=""><div class="day-name">${day}</div><div class="empty">—</div></div>`;
   if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><div class="tc-ho-block"><span class="tc-ho-ic">${TC_ICON_HOME_DUO}</span><b>Home office</b></div></div>`;
-  if (cell.type === "holiday") return `<div class="day-card holiday" data-people=""><div class="day-name">${day}</div><span class="tag holiday">Feriado</span><div class="holiday-mini"><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div>`;
+  if (cell.type === "holiday") return `<div class="day-card holiday tc-fer" data-people=""><div class="day-name">${day}</div><div class="tc-fer-block"><span class="tc-fer-ic">${TC_ILLU_FERIADO}</span><div class="tc-fer-txt"><small>Feriado</small><b>${cell.label}</b>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
