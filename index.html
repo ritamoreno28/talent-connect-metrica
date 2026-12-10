@@ -3369,8 +3369,6 @@ function todayCardHTML(title, d){
          + (c.tentative ? `<span class="tc-note">Por confirmar · podría pasar al ${c.tentative}</span>` : "");
   else if (c.type === "remote") body = `<div class="tc-state remote"><b>${hoIcon("lg")} Home office</b></div>`;
   else body = `<div class="tc-state off"><b>${c.label || "—"}</b></div>`;
-  const bd = isWeekend(d) ? [] : birthdaysOn(d).filter(n => DATA.photos[n]);
-  if (bd.length) body += `<span class="tc-note">🎂 Cumple de ${bd.join(" y ")} · ${bd.length > 1 ? "tienen" : "tiene"} su día libre</span>`;
   return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}</div>`;
 }
 
