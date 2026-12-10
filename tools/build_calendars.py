@@ -78,7 +78,7 @@ for person in TEAM:
     ev = []
     for day in sorted(days):
         c = days[day]
-        if c["type"] not in ("people", "complete") or person not in c["people"]:
+        if c["type"] not in ("people", "complete") or person not in c["people"] or person in c.get("remote", []):
             continue
         others = [p for p in ordered(c["people"]) if p != person]
         if c["type"] == "complete":
@@ -95,7 +95,12 @@ for person in TEAM:
 ev = []
 for day in sorted(days):
     c = days[day]
-    if c["type"] == "complete":
+    rem = c.get("remote", [])
+    if c["type"] == "complete" and rem:
+        pres = [p for p in ordered(c["people"]) if p not in rem]
+        summary = "Encuentro TH · " + " y ".join(rem) + " remoto"
+        desc = "Encuentro de Talento Humano. Presencial: " + ", ".join(pres) + ". Remoto: " + ", ".join(rem) + "."
+    elif c["type"] == "complete":
         summary, desc = "Encuentro TH · Todo el equipo", "Encuentro de Talento Humano: " + ", ".join(ordered(c["people"])) + "."
     elif c["type"] == "people":
         summary, desc = "En oficina: " + " + ".join(ordered(c["people"])), "Presencial: " + ", ".join(ordered(c["people"])) + "."
