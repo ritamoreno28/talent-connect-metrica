@@ -83,7 +83,7 @@ for person in TEAM:
         others = [p for p in ordered(c["people"]) if p != person]
         if c["type"] == "complete":
             summary = "Presencial · Encuentro TH"
-            desc = "Encuentro de Talento Humano: va todo el equipo."
+            desc = "Encuentro de Talento Humano: " + ", ".join(ordered(c["people"])) + "."
         else:
             summary = "Presencial · Talent Connect"
             desc = f"También van: {' y '.join(others)}." if others else "Ese día no coincides con nadie del equipo."
@@ -101,7 +101,7 @@ for day in sorted(days):
         summary = "Encuentro TH · " + " y ".join(rem) + " remoto"
         desc = "Encuentro de Talento Humano. Presencial: " + ", ".join(pres) + ". Remoto: " + ", ".join(rem) + "."
     elif c["type"] == "complete":
-        summary, desc = "Encuentro TH · Todo el equipo", "Encuentro de Talento Humano: " + ", ".join(ordered(c["people"])) + "."
+        summary, desc = "Encuentro TH", "Encuentro de Talento Humano: " + ", ".join(ordered(c["people"])) + "."
     elif c["type"] == "people":
         summary, desc = "En oficina: " + " + ".join(ordered(c["people"])), "Presencial: " + ", ".join(ordered(c["people"])) + "."
     elif c["type"] == "holiday":

@@ -2658,9 +2658,8 @@ function cellGeneral(cell) {
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
-    const allIn = full && !rem.length;
     return `<div data-people="${cell.people.join(',')}">
-      ${full ? '<span class="full-tag">Encuentro TH</span>' : ''}${allIn ? '<div class="tc-all">Todo el equipo</div>' : `<div>${presentOf(cell).map(nameChip).join('')}</div>`}${remoteLine(cell)}
+      ${full ? '<span class="full-tag">Encuentro TH</span>' : ''}<div>${presentOf(cell).map(nameChip).join('')}</div>${remoteLine(cell)}
     </div>`;
   }
   return cell.label || "";
@@ -2675,9 +2674,7 @@ function dayCard(day, cell) {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
     const row = (p, r) => `<div class="person-row ${p.toLowerCase()}${r ? " tc-remote" : ""}">${avatar(p)}<div><b>${p}</b>${r ? ' <em class="tc-remote-tag">🏠 Remoto</em>' : ""}<small>${r ? "Remoto hoy" : "Presencial"}</small></div></div>`;
-    const rows = full && !rem.length
-      ? `<div class="tc-team-row"><span class="tc-faces">${cell.people.map(p => avatar(p)).join("")}</span><b>Todo el equipo</b></div>`
-      : presentOf(cell).map(p => row(p, false)).join("") + rem.map(p => row(p, true)).join("");
+    const rows = presentOf(cell).map(p => row(p, false)).join("") + rem.map(p => row(p, true)).join("");
     return `<div class="day-card ${full ? 'complete' : ''}" data-people="${peopleAttr}">
       <div class="day-name">${day}</div>
       ${full ? '<span class="tag full">Encuentro TH</span>' : ''}
@@ -3235,7 +3232,7 @@ function todayCardHTML(title, d){
     const ppl = PERSON_ORDER.filter(p => c.people.includes(p) && !rem.includes(p));
     const remP = PERSON_ORDER.filter(p => rem.includes(p));
     body = `<div class="tc-people">${ppl.map(p => `<span class="tc-person ${p.toLowerCase()}" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b>${tcContact(p)}</span>`).join("")}${remP.map(p => `<span class="tc-person ${p.toLowerCase()} tc-remote" tabindex="0">${avatar(p,"tc-avatar")}<b>${p}</b><em class="tc-remote-tag">🏠 Remoto</em>${tcContact(p)}</span>`).join("")}</div>`
-         + (c.type === "complete" ? `<span class="tc-note">Encuentro de Talento Humano · ${rem.length ? `${remP.join(" y ")} se conecta remoto` : "vienen los tres"}</span>` : "");
+         + (c.type === "complete" ? `<span class="tc-note">Encuentro de Talento Humano${rem.length ? ` · ${remP.join(" y ")} se conecta remoto` : ""}</span>` : "");
   }
   else if (c.type === "holiday") body = `<div class="tc-state holiday"><b>Feriado</b><span>${c.label}</span></div>`
          + (c.tentative ? `<span class="tc-note">Por confirmar · podría pasar al ${c.tentative}</span>` : "");
