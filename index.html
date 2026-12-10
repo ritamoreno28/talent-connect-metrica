@@ -2201,6 +2201,38 @@ body{
 .tc-today-label h3{margin:0;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
 .tc-jump{align-self:flex-start;margin-top:8px;border:0;background:var(--dark);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
 .tc-jump:hover{background:var(--coral)}
+.tc-week{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px}
+.tc-week-head{display:flex;align-items:baseline;gap:10px;margin:0 4px 10px}
+.tc-week-head span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:var(--coral)}
+.tc-week-head small{font-size:12px;font-weight:800;color:var(--muted)}
+.tc-week-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tc-wd{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#FAFBFD;min-width:0}
+.tc-wd.past{opacity:.5}
+.tc-wd.today{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral);background:#FFF8F7}
+.tc-wd-name{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.tc-wd.today .tc-wd-name{color:var(--coral)}
+.tc-wd-name em{font-style:normal;font-weight:800;letter-spacing:0;text-transform:none;font-size:11.5px}
+.tc-wd-ppl{display:flex;flex-direction:column;gap:6px}
+.tc-wd-p{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink);min-width:0}
+.tc-wd-p img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid var(--coral);flex:none}
+.tc-wd-p.gonzalo img{border-color:var(--blue)}.tc-wd-p.alonso img{border-color:var(--teal)}
+.tc-wd-tag{display:inline-block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:999px;margin-bottom:6px}
+.tc-wd-tag.full{background:var(--coral);color:#fff}
+.tc-wd-tag i{font-style:normal}
+.tc-wd-tag.holiday{background:#F5C400;color:#3d3000}
+.tc-wd-tag.remote{background:#E6EEF8;color:var(--blue)}
+.tc-wd-txt{font-size:12px;font-weight:700;color:var(--muted);line-height:1.3}
+@media(max-width:900px){
+  .tc-week-grid{gap:6px}
+  .tc-wd{padding:8px 6px;text-align:center}
+  .tc-wd-name{justify-content:center;flex-direction:column;align-items:center;gap:1px;margin-bottom:6px}
+  .tc-wd-ppl{align-items:center;gap:4px}
+  .tc-wd-p span{display:none}
+  .tc-wd-p img{width:26px;height:26px}
+  .tc-wd-tag{font-size:8px;padding:2px 5px;letter-spacing:.02em}
+  .tc-wd-txt{font-size:10px}
+  .tc-hide-m{display:none}
+}
 .tc-day{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#FAFBFD;min-width:0}
 .tc-day-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .tc-day-head span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:var(--coral)}
@@ -3222,6 +3254,30 @@ function todayCardHTML(title, d){
   return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}</div>`;
 }
 
+const TC_DAY_SHORT = ["Lun","Mar","Mié","Jue","Vie"];
+function weekStripHTML(){
+  const e = focusEntry(); if (!e || !YEARS[e.year]) return "";
+  const w = (YEARS[e.year].monthly[e.month] || []).find(x => x.week === e.week); if (!w) return "";
+  const mon = weekMonday(w, e.year); if (!mon) return "";
+  const t = todayDate().getTime();
+  const cols = w.cells.map((c, i) => {
+    const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+    const state = d.getTime() === t ? "today" : (d.getTime() < t ? "past" : "");
+    let body;
+    if (!c || c.type === "empty") body = `<div class="tc-wd-txt">—</div>`;
+    else if (c.type === "people" || c.type === "complete") {
+      const ppl = PERSON_ORDER.filter(p => c.people.includes(p));
+      body = (c.type === "complete" ? `<span class="tc-wd-tag full">Encuentro<i class="tc-hide-m"> TH</i></span>` : "")
+           + `<div class="tc-wd-ppl">${ppl.map(p => `<div class="tc-wd-p ${p.toLowerCase()}">${avatar(p, "")}<span>${p}</span></div>`).join("")}</div>`;
+    }
+    else if (c.type === "holiday") body = `<span class="tc-wd-tag holiday">Feriado</span><div class="tc-wd-txt">${c.label}</div>`;
+    else if (c.type === "remote") body = `<span class="tc-wd-tag remote">Home office</span><div class="tc-wd-txt">Todo el equipo</div>`;
+    else body = `<div class="tc-wd-txt">${c.label || "—"}</div>`;
+    return `<div class="tc-wd ${state}"><div class="tc-wd-name">${TC_DAY_SHORT[i] || ""}<em>${d.getDate()}</em></div>${body}</div>`;
+  }).join("");
+  return `<div class="tc-week"><div class="tc-week-head"><span>Esta semana</span><small>${w.week}</small></div><div class="tc-week-grid">${cols}</div></div>`;
+}
+
 function renderToday(){
   const host = $("#todayStrip"); if (!host) return;
   const t = todayDate();
@@ -3231,10 +3287,11 @@ function renderToday(){
     <div class="tc-today-label">
       <span class="mini-label">En oficina</span>
       <h3>¿Quién va?</h3>
-      ${focusEntry() ? `<button type="button" class="tc-jump" id="tcJump">Ver esta semana →</button>` : ""}
+      ${focusEntry() ? `<button type="button" class="tc-jump" id="tcJump">Ver detalle del mes →</button>` : ""}
     </div>
     ${todayCardHTML("Hoy", t)}
     ${todayCardHTML(nxTitle, nx)}
+    ${weekStripHTML()}
     ${birthdayBanner()}`;
   const btn = $("#tcJump"); if (btn) btn.addEventListener("click", goToToday);
 }
@@ -3430,9 +3487,13 @@ renderToday();
 markToday();
 markBirthdays();
 markMonthBirthdays();
-// Al abrir la página: directo a la semana en curso del Detalle mensual
-// (si el link trae #ancla, se respeta).
-if (!location.hash) requestAnimationFrame(() => setTimeout(() => goToToday(), 250));
+// Al abrir la página: deja a la vista "¿Quién va?" con la semana en curso
+// (si el link trae #ancla, se respeta). El Detalle mensual ya abre en el mes actual.
+if (!location.hash) requestAnimationFrame(() => setTimeout(() => {
+  const strip = $("#todayStrip"); if (!strip) return;
+  const r = strip.getBoundingClientRect();
+  if (r.bottom > window.innerHeight) window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 14), behavior: "smooth" });
+}, 250));
 </script>
 </body>
 </html>
