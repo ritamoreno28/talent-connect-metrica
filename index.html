@@ -2545,7 +2545,7 @@ body{
           <option value="sub-gonzalo">Gonzalo</option>
           <option value="sub-alonso">Alonso</option>
           <option value="sub-fiorella">Fiorella</option>
-          <option value="sub-equipo">Equipo presencial</option>
+          <option value="sub-equipo">Vista general</option>
         </optgroup>
       </select>
     </div>
@@ -3568,8 +3568,8 @@ const CAL_BASE = "https://ritamoreno28.github.io/talent-connect-metrica/cal/";
 function openSubscribe(who){
   const url = CAL_BASE + who + ".ics";
   const isTeam = who === "equipo";
-  const name = isTeam ? "Equipo presencial" : who.charAt(0).toUpperCase() + who.slice(1);
-  $("#subTitle").textContent = isTeam ? "Calendario del equipo presencial" : `Agrega los días de ${name} a Outlook`;
+  const name = isTeam ? "Vista general" : who.charAt(0).toUpperCase() + who.slice(1);
+  $("#subTitle").textContent = isTeam ? "Vista general: quién va cada día, encuentros, feriados y cumples" : `Agrega los días de ${name} a Outlook`;
   $("#subLead").textContent = isTeam
     ? "Ves quién va cada día, los Encuentros TH, home office, feriados y cumples del equipo."
     : `Aparecen los días presenciales de ${name}, con quién coincide y los Encuentros TH.`;
