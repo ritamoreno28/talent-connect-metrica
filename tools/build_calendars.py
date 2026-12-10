@@ -108,7 +108,7 @@ for day in sorted(days):
         summary = f"Feriado: {c['label']}"
         desc = f"Por confirmar: podría pasar al {c['tentative']} (propuesta MEF)." if c.get("tentative") else "Feriado nacional."
     elif c["type"] == "remote":
-        summary, desc = "Home office · Todo el equipo", c.get("label") or "Todo el equipo trabaja remoto."
+        summary, desc = "Home office · Nadie en oficina", "Home office: Gonzalo, Alonso y Fiorella trabajan remoto."
     else:
         continue
     ev += event("tc-equipo", day, summary, desc + f"\nCronograma: {SITE}")
