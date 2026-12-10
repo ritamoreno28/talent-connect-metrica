@@ -2654,7 +2654,7 @@ function remoteLine(cell){ const r = remoteOf(cell); return r.length ? `<div cla
 function cellGeneral(cell) {
   if (cell.type === "empty") return `<div class="empty">—</div>`;
   if (cell.type === "holiday") return `<div class="holiday-mini"><b>Feriado</b><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div>`;
-  if (cell.type === "remote") return `<div class="remote-mini"><b>Home office</b><span>${cell.label}</span></div>`;
+  if (cell.type === "remote") return `<div class="remote-mini"><b>🏠 Home office</b></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
     const rem = remoteOf(cell);
@@ -2668,7 +2668,7 @@ function cellGeneral(cell) {
 function dayCard(day, cell) {
   const peopleAttr = cell.people ? cell.people.join(",") : "";
   if (cell.type === "empty") return `<div class="day-card empty-day" data-people=""><div class="day-name">${day}</div><div class="empty">—</div></div>`;
-  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><span class="tag remote">Home office</span><div class="remote-mini"><span>${cell.label}</span></div></div>`;
+  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><span class="tag remote">🏠 Home office</span></div>`;
   if (cell.type === "holiday") return `<div class="day-card holiday" data-people=""><div class="day-name">${day}</div><span class="tag holiday">Feriado</span><div class="holiday-mini"><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
@@ -2962,7 +2962,7 @@ function buildMonthCalendar(monthName, selected) {
       } else if (cell.type === "holiday") {
         estado = "Feriado"; detalle = (cell.label || "Feriado") + (cell.tentative ? ` (por confirmar: podría pasar al ${cell.tentative})` : "");
       } else if (cell.type === "remote") {
-        estado = "Home office"; detalle = cell.label || "Home office";
+        estado = "Home office"; detalle = "—";
       } else if (cell.type === "complete") {
         // El día del encuentro de equipo también es Presencial: no es un estado aparte.
         // El texto del encuentro va en Detalle; se marca "reunion" solo para pintar la fila distinto.
@@ -3236,7 +3236,7 @@ function todayCardHTML(title, d){
   }
   else if (c.type === "holiday") body = `<div class="tc-state holiday"><b>Feriado</b><span>${c.label}</span></div>`
          + (c.tentative ? `<span class="tc-note">Por confirmar · podría pasar al ${c.tentative}</span>` : "");
-  else if (c.type === "remote") body = `<div class="tc-state remote"><b>Home office</b><span>Nadie en oficina</span></div>`;
+  else if (c.type === "remote") body = `<div class="tc-state remote"><b>🏠 Home office</b></div>`;
   else body = `<div class="tc-state off"><b>${c.label || "—"}</b></div>`;
   return `<div class="tc-day"><div class="tc-day-head"><span>${title}</span><small>${fmtDay(d)}</small></div>${body}</div>`;
 }
