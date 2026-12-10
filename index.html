@@ -2251,6 +2251,11 @@ body{
 .tc-remote-tag .tc-hi svg{stroke-width:2.4}
 .tc-hi.md svg{width:20px;height:20px;color:var(--blue)}
 .tc-hi.lg svg{width:18px;height:18px;vertical-align:-3px}
+.day-card.remote-day{display:flex!important;flex-direction:column;background:linear-gradient(160deg,#F3F7FD,#E6EFFA)!important;border-color:#D3E2F5!important}
+.day-card.remote-day .day-name{color:#4A6A93}
+.tc-ho-block{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 0 10px;color:var(--blue)}
+.tc-ho-ic svg{width:34px;height:34px;stroke-width:1.6}
+.tc-ho-block b{font-size:13px;font-weight:800;letter-spacing:.01em;color:#2D4E7A}
 .tc-ho-badge{width:64px;height:64px;margin:18px auto 6px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:radial-gradient(circle at 30% 25%,#F6F9FE,#E3EDFA);border:1px solid #D3E2F5;box-shadow:0 6px 16px rgba(30,80,150,.10)}
 .tc-ho-badge svg{width:32px;height:32px}
 .tc-remote-line{margin-top:6px;font-size:11px;font-weight:800;color:var(--blue)}
@@ -2372,6 +2377,9 @@ body{
   .days-grid{grid-template-columns:1fr!important;gap:8px!important;padding:10px!important}
   .day-card{display:grid!important;grid-template-columns:64px 1fr;column-gap:10px;align-items:center}
   .day-card .day-name{grid-row:1 / span 4;margin:0!important}
+  .day-card.remote-day{display:grid!important}
+  .day-card.remote-day .tc-ho-block{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 0}
+  .day-card.remote-day .tc-ho-ic svg{width:26px;height:26px}
   .day-card > :not(.day-name){grid-column:2}
   .day-card .tag{margin-bottom:6px!important}
   .month-title .face-stack{display:none}
@@ -2690,7 +2698,7 @@ function cellGeneral(cell) {
 function dayCard(day, cell) {
   const peopleAttr = cell.people ? cell.people.join(",") : "";
   if (cell.type === "empty") return `<div class="day-card empty-day" data-people=""><div class="day-name">${day}</div><div class="empty">—</div></div>`;
-  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><span class="tag remote">Home office</span><div class="tc-ho-badge">${TC_ICON_HOME}</div></div>`;
+  if (cell.type === "remote") return `<div class="day-card remote-day" data-people=""><div class="day-name">${day}</div><div class="tc-ho-block"><span class="tc-ho-ic">${TC_ICON_HOME}</span><b>Home office</b></div></div>`;
   if (cell.type === "holiday") return `<div class="day-card holiday" data-people=""><div class="day-name">${day}</div><span class="tag holiday">Feriado</span><div class="holiday-mini"><span>${cell.label}</span>${cell.tentative?`<em class="tc-tent">Por confirmar · podría pasar al ${cell.tentative}</em>`:""}</div></div>`;
   if (cell.type === "people" || cell.type === "complete") {
     const full = cell.type === "complete";
