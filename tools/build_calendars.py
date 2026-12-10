@@ -118,6 +118,6 @@ for name, (mo, da) in birthdays.items():
         d = dt.date(year, mo, da)
         if first <= d <= last:
             ev += event(f"tc-cumple-{name.lower()}", d, f"🎂 Cumple de {name}", f"¡Feliz cumple, {name}! Día libre para celebrar.\nCronograma: {SITE}")
-(OUT / "equipo.ics").write_text(calendar("Talent Connect · Equipo", ev), encoding="utf-8", newline="")
+(OUT / "equipo.ics").write_text(calendar("Talent Connect · Equipo presencial", ev), encoding="utf-8", newline="")
 counts["equipo"] = len(ev) // 11
 print("Calendarios generados:", counts)
