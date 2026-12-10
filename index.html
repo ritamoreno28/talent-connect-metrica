@@ -2227,6 +2227,12 @@ body{
 .tc-person.tc-remote{background:#F4F6F9;border-style:dashed}
 .tc-person.tc-remote .tc-avatar{filter:grayscale(1);opacity:.7}
 .tc-person.tc-remote b{color:var(--muted)}
+/* En el chip remoto, los botones aparecen encima de la etiqueta "Remoto" sin cambiar el ancho (evita el parpadeo) */
+.tc-person.tc-remote{position:relative}
+.tc-person.tc-remote .tc-remote-tag{min-width:62px;text-align:center;box-sizing:border-box}
+.tc-person.tc-remote .tc-actions{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:none;margin:0;transition:opacity .15s}
+.tc-person.tc-remote:hover .tc-actions,.tc-person.tc-remote:focus-within .tc-actions{max-width:none;margin:0;opacity:1}
+.tc-person.tc-remote:hover .tc-remote-tag,.tc-person.tc-remote:focus-within .tc-remote-tag{visibility:hidden}
 .tc-remote-tag{font-style:normal;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);background:#E6EEF8;padding:2px 7px;border-radius:999px}
 .person-row.tc-remote{border-style:dashed!important;background:#F4F6F9!important}
 .person-row.tc-remote b{color:var(--muted)}
