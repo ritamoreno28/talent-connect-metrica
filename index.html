@@ -2481,6 +2481,19 @@ body{
 .gcell .tc-hito.line small{font-size:9px}
 .gcell .tc-hito.line b{font-size:12px}
 .tc-hito svg{width:100%;height:auto;display:block}
+/* Ventanas medianas: meses en fila compacta, sin tapar el cronograma, y semana de lunes a viernes en una línea */
+@media (min-width:901px) and (max-width:1100px){
+  .month-panel{position:static!important;padding:12px 14px!important}
+  .month-nav{display:flex!important;flex-wrap:wrap;gap:6px!important}
+  .month-nav button{flex:0 0 auto!important;width:auto!important;display:flex!important;gap:6px;align-items:center;padding:8px 12px!important}
+  .month-panel .legend{display:flex!important;flex-wrap:wrap;gap:6px 18px!important;margin-top:10px!important}
+}
+@media (min-width:901px) and (max-width:1200px){
+  #monthViews .days-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #monthViews .person-row.tc-remote{gap:7px!important;padding-left:7px!important;padding-right:5px!important}
+  #monthViews .person-row .tc-remote-tag{font-size:8.5px!important;letter-spacing:0!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;background:none!important;color:var(--blue)!important;border:0!important;white-space:nowrap}
+  #monthViews .person-row .tc-remote-tag .tc-hi{display:none!important}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 </head>
