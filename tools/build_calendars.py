@@ -111,6 +111,9 @@ for day in sorted(days):
         summary, desc = "🏠 Home office", "Home office: Gonzalo, Alonso y Fiorella trabajan remoto."
     else:
         continue
+    if c.get("milestone"):
+        summary += f" · {c['milestone']} ✅"
+        desc += f"\nHito del día: {c['milestone']}."
     ev += event("tc-equipo", day, summary, desc + f"\nCronograma: {SITE}")
 first, last = min(days), max(days)
 for name, (mo, da) in birthdays.items():
